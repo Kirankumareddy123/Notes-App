@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App - Rich Text Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-sticky-note"></i> Notes App</h1>
+                <button class="btn-primary" id="addNoteBtn">
+                    <i class="fas fa-plus"></i> New Note
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="editor-section" id="editorSection" style="display: none;">
+                <div class="editor-header">
+                    <input type="text" id="noteTitle" placeholder="Note Title" class="note-title-input">
+                    <div class="editor-actions">
+                        <button class="btn-save" id="saveNoteBtn">
+                            <i class="fas fa-check"></i> Save
+                        </button>
+                        <button class="btn-cancel" id="cancelBtn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <button class="tool-btn" data-command="bold" title="Bold">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="tool-btn" data-command="italic" title="Italic">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="tool-btn" data-command="underline" title="Underline">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                    <button class="tool-btn" data-command="strikeThrough" title="Strikethrough">
+                        <i class="fas fa-strikethrough"></i>
+                    </button>
+                    
+                    <div class="separator"></div>
+                    
+                    <button class="tool-btn" data-command="justifyLeft" title="Align Left">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button class="tool-btn" data-command="justifyCenter" title="Align Center">
+                        <i class="fas fa-align-center"></i>
+                    </button>
+                    <button class="tool-btn" data-command="justifyRight" title="Align Right">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                    <button class="tool-btn" data-command="justifyFull" title="Justify">
+                        <i class="fas fa-align-justify"></i>
+                    </button>
+                    
+                    <div class="separator"></div>
+                    
+                    <button class="tool-btn" data-command="insertUnorderedList" title="Bullet List">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button class="tool-btn" data-command="insertOrderedList" title="Numbered List">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                    
+                    <div class="separator"></div>
+                    
+                    <select class="font-size-select" id="fontSize">
+                        <option value="1">Small</option>
+                        <option value="3" selected>Normal</option>
+                        <option value="5">Large</option>
+                        <option value="7">Huge</option>
+                    </select>
+                    
+                    <div class="separator"></div>
+                    
+                    <span class="color-label">Text:</span>
+                    <input type="color" id="textColor" class="color-picker" title="Text Color" value="#000000">
+                    <span class="color-label">Highlight:</span>
+                    <input type="color" id="bgColor" class="color-picker" title="Highlight" value="#ffff00">
+                </div>
+
+                <div class="editor-area" id="editor" contenteditable="true"></div>
+            </div>
+
+            <div class="notes-grid" id="notesGrid"></div>
+
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-sticky-note"></i>
+                <h2>No Notes Yet</h2>
+                <p>Click "New Note" to create your first note</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
